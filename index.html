@@ -37,14 +37,14 @@
 -->
 
 <title>Khush Joshi</title>
-<meta name="description" content="Khush Joshi — Data Analyst at Ocado Group. Operational analytics, churn and booking prediction, Power BI dashboards. Python, SQL, scikit-learn. London, UK.">
+<meta name="description" content="Khush Joshi — Data Analyst in the Data Science team at Ocado Group. Machine learning sales forecasting, routing optimisation and geospatial analysis. Python, SQL, BigQuery, Google Cloud. London, UK.">
 <meta name="author" content="Khush Joshi">
 <meta name="theme-color" content="#0A0C0F">
 
 <!-- Social preview. EDIT: replace the URL once your GitHub Pages site is live. -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Khush Joshi — Data Analyst">
-<meta property="og:description" content="Operational analytics, dashboards and predictive modelling. Python · SQL · Power BI.">
+<meta property="og:title" content="Khush Joshi — Data Science &amp; Analytics">
+<meta property="og:description" content="ML forecasting, routing optimisation and geospatial analysis at Ocado Group. Python · SQL · BigQuery · GCP.">
 <meta property="og:url" content="https://khush430.github.io/">
 <meta name="twitter:card" content="summary">
 
@@ -334,7 +334,7 @@ p { text-wrap: pretty; }
     <div>
       <div class="rise inline-flex items-center gap-2.5 rounded-full border border-line bg-panel/60 py-1.5 pl-2.5 pr-4" style="animation-delay:.05s">
         <span class="live-dot h-1.5 w-1.5 rounded-full bg-accent"></span>
-        <span class="font-mono text-[11px] tracking-wide text-muted">Data Analyst at Ocado Group · London, UK</span>
+        <span class="font-mono text-[11px] tracking-wide text-muted">Data Science team at Ocado Group · London, UK</span>
       </div>
 
       <h1 class="rise display mt-7 text-[clamp(2.75rem,7.5vw,4.75rem)]" style="animation-delay:.14s">
@@ -342,14 +342,15 @@ p { text-wrap: pretty; }
       </h1>
 
       <p class="rise mt-4 text-[clamp(1.25rem,2.6vw,1.75rem)] font-semibold leading-tight tracking-tight" style="animation-delay:.22s">
-        I turn <span class="gradient-text">fulfilment operations data</span><br class="hidden sm:block">
-        into decisions teams can act on.
+        I work on the <span class="gradient-text">forecasting and routing</span><br class="hidden sm:block">
+        systems behind a grocery network.
       </p>
 
       <p class="rise prose-w mt-6 text-[1.0625rem] leading-relaxed text-muted" style="animation-delay:.3s">
-        Data Analyst working across large-scale fulfilment operations at Ocado Group — building the
-        dashboards and models that show where time goes, where delays start, and what to do about it.
-        Python, SQL and Power BI, with a background in machine learning and predictive modelling.
+        Data Analyst on an industrial placement at Ocado Group, currently in the Data Science team —
+        measuring how accurate our sales forecasts actually are, simulating changes to the routing
+        optimiser before they go live, and mapping where drive-time predictions drift across the UK
+        network. Python and SQL on Google Cloud Platform.
       </p>
 
       <div class="rise mt-9 flex flex-wrap items-center gap-3" style="animation-delay:.38s">
@@ -377,9 +378,9 @@ p { text-wrap: pretty; }
       <div class="rise mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[.14em] text-muted/70" style="animation-delay:.46s">
         <span>Python</span><span class="text-line">/</span>
         <span>SQL</span><span class="text-line">/</span>
-        <span>Power BI</span><span class="text-line">/</span>
         <span>BigQuery</span><span class="text-line">/</span>
-        <span>Tableau</span>
+        <span>Google Cloud</span><span class="text-line">/</span>
+        <span>Looker Studio</span>
       </div>
     </div>
 
@@ -396,20 +397,20 @@ p { text-wrap: pretty; }
             <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
           </div>
-          <span class="font-mono text-[11px] text-muted">ops_performance.sql</span>
+          <span class="font-mono text-[11px] text-muted">forecast_accuracy.sql</span>
           <span class="ml-auto font-mono text-[10px] uppercase tracking-wider text-accent/80">BigQuery</span>
         </div>
 
         <!-- query -->
         <div class="overflow-x-auto px-4 py-4">
-          <pre class="font-mono text-[12.5px] leading-[1.85] text-ink/90"><code><span class="text-muted/60">-- pick-rate &amp; late orders, rolling 30 days</span>
-<span class="text-accent">SELECT</span>   site_id,
-         <span class="text-accent2">ROUND</span>(<span class="text-accent2">AVG</span>(units_per_hour), 1) <span class="text-accent">AS</span> pick_rate,
-         <span class="text-accent2">COUNTIF</span>(delay_mins &gt; 15)      <span class="text-accent">AS</span> late_orders
-<span class="text-accent">FROM</span>     ops.fulfilment_events
-<span class="text-accent">WHERE</span>    event_date &gt;= <span class="text-accent2">CURRENT_DATE</span>() - 30
-<span class="text-accent">GROUP BY</span> site_id
-<span class="text-accent">ORDER BY</span> late_orders <span class="text-accent">DESC</span><span class="caret text-accent">▌</span></code></pre>
+          <pre class="font-mono text-[12.5px] leading-[1.85] text-ink/90"><code><span class="text-muted/60">-- forecast accuracy (WMAPE) by category, last 13 weeks</span>
+<span class="text-accent">SELECT</span>   category,
+         <span class="text-accent2">ROUND</span>(<span class="text-accent2">SUM</span>(<span class="text-accent2">ABS</span>(actual - forecast)) / <span class="text-accent2">SUM</span>(actual) * 100, 1) <span class="text-accent">AS</span> wmape,
+         <span class="text-accent2">COUNT</span>(<span class="text-accent">DISTINCT</span> week_start)                          <span class="text-accent">AS</span> weeks
+<span class="text-accent">FROM</span>     forecast.sales_vs_actual
+<span class="text-accent">WHERE</span>    week_start &gt;= <span class="text-accent2">DATE_SUB</span>(<span class="text-accent2">CURRENT_DATE</span>(), <span class="text-accent">INTERVAL</span> 13 <span class="text-accent">WEEK</span>)
+<span class="text-accent">GROUP BY</span> category
+<span class="text-accent">ORDER BY</span> wmape <span class="text-accent">DESC</span><span class="caret text-accent">▌</span></code></pre>
         </div>
 
         <!-- result grid -->
@@ -422,16 +423,16 @@ p { text-wrap: pretty; }
             <table class="w-full font-mono text-[12px]">
               <thead>
                 <tr class="border-y border-line text-left text-muted/70">
-                  <th class="px-4 py-2 font-medium">site_id</th>
-                  <th class="px-4 py-2 text-right font-medium">pick_rate</th>
-                  <th class="px-4 py-2 text-right font-medium">late_orders</th>
+                  <th class="px-4 py-2 font-medium">category</th>
+                  <th class="px-4 py-2 text-right font-medium">wmape</th>
+                  <th class="px-4 py-2 text-right font-medium">weeks</th>
                 </tr>
               </thead>
               <tbody class="tnum text-ink/80">
-                <tr class="border-b border-line/60"><td class="px-4 py-2">CFC-01</td><td class="px-4 py-2 text-right">184.2</td><td class="px-4 py-2 text-right text-accent">412</td></tr>
-                <tr class="border-b border-line/60"><td class="px-4 py-2">CFC-04</td><td class="px-4 py-2 text-right">176.9</td><td class="px-4 py-2 text-right">288</td></tr>
-                <tr class="border-b border-line/60"><td class="px-4 py-2">CFC-02</td><td class="px-4 py-2 text-right">191.5</td><td class="px-4 py-2 text-right">137</td></tr>
-                <tr><td class="px-4 py-2">CFC-03</td><td class="px-4 py-2 text-right">188.0</td><td class="px-4 py-2 text-right">96</td></tr>
+                <tr class="border-b border-line/60"><td class="px-4 py-2">produce</td><td class="px-4 py-2 text-right text-accent">12.7</td><td class="px-4 py-2 text-right">13</td></tr>
+                <tr class="border-b border-line/60"><td class="px-4 py-2">bakery</td><td class="px-4 py-2 text-right">11.2</td><td class="px-4 py-2 text-right">13</td></tr>
+                <tr class="border-b border-line/60"><td class="px-4 py-2">chilled</td><td class="px-4 py-2 text-right">8.4</td><td class="px-4 py-2 text-right">13</td></tr>
+                <tr><td class="px-4 py-2">frozen</td><td class="px-4 py-2 text-right">6.9</td><td class="px-4 py-2 text-right">13</td></tr>
               </tbody>
             </table>
           </div>
@@ -452,7 +453,7 @@ p { text-wrap: pretty; }
     </div>
     <!-- CARD END -->
     <div data-reveal class="border-b border-l border-line px-4 py-7 lg:border-b-0 lg:px-8">
-      <div class="tnum text-3xl font-bold tracking-tight text-ink">85<span class="text-accent">%</span></div>
+      <div class="tnum text-3xl font-bold tracking-tight text-ink">90<span class="text-accent">%</span></div>
       <div class="mt-1.5 font-mono text-[11px] uppercase tracking-[.14em] text-muted">Churn model accuracy</div>
     </div>
     <div data-reveal class="px-0 py-7 lg:px-8">
@@ -482,36 +483,37 @@ p { text-wrap: pretty; }
 
       <div class="prose-w mt-6 space-y-5 text-[1.0625rem] leading-relaxed text-muted">
         <p>
-          I work inside one of the most heavily instrumented retail operations in the UK. A customer
-          fulfilment centre generates an enormous amount of event data every hour — and almost none of
-          it is useful until someone shapes it into a question a manager can answer on a shift.
+          I work inside one of the most heavily instrumented retail operations in the UK. A grocery
+          network generates an enormous amount of event data every hour — and almost none of it is
+          useful until someone shapes it into a question that somebody can act on.
         </p>
         <p>
-          That shaping is my job. I pull operational and business data with SQL and Python, build
-          reports and dashboards that track efficiency, delays and the metrics teams are actually
-          measured on, and sit with cross-functional teams to turn what the numbers show into something
-          they can change on the floor.
+          My placement has rotated through it. I started as a Data Analyst on operational reporting,
+          and I'm now in the Data Science team, where the questions get bigger: how far off our sales
+          forecasts run across a season, what happens to a delivery plan when you change the cost the
+          optimiser puts on drive time, and where the network's drive-duration estimates are
+          systematically wrong.
         </p>
         <p>
           I came to it from the operation itself — two years picking, packing and dispatching before I
-          moved into analysis — which is why I care less about a clever model and more about whether the
-          person reading the dashboard knows what to do next.
+          moved into analysis — which is why I care less about a clever model and more about whether it
+          survives contact with the people who have to use it.
         </p>
       </div>
 
       <!-- three things I actually do; not decorative, these map to the role -->
       <dl class="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-3">
         <div>
-          <dt class="font-mono text-[11px] uppercase tracking-[.14em] text-accent">Analysis</dt>
-          <dd class="mt-2 text-sm leading-relaxed text-muted">Large operational datasets — finding the patterns and improvement opportunities behind them.</dd>
+          <dt class="font-mono text-[11px] uppercase tracking-[.14em] text-accent">Forecasting</dt>
+          <dd class="mt-2 text-sm leading-relaxed text-muted">Measuring and visualising ML forecast accuracy — WMAPE across seasonal and aggregated periods.</dd>
         </div>
         <div>
-          <dt class="font-mono text-[11px] uppercase tracking-[.14em] text-accent">Reporting</dt>
-          <dd class="mt-2 text-sm leading-relaxed text-muted">Dashboards and reports that hold up daily, not just on the day they were built.</dd>
+          <dt class="font-mono text-[11px] uppercase tracking-[.14em] text-accent">Optimisation</dt>
+          <dd class="mt-2 text-sm leading-relaxed text-muted">Simulating routing algorithm changes and recommending configurations for live trials.</dd>
         </div>
         <div>
-          <dt class="font-mono text-[11px] uppercase tracking-[.14em] text-accent">Modelling</dt>
-          <dd class="mt-2 text-sm leading-relaxed text-muted">Predictive work in Python — classification, forecasting, and the evaluation to back it.</dd>
+          <dt class="font-mono text-[11px] uppercase tracking-[.14em] text-accent">Pipelines</dt>
+          <dd class="mt-2 text-sm leading-relaxed text-muted">Documenting and standardising ML pipelines on Google Cloud so models reach production.</dd>
         </div>
       </dl>
     </div>
@@ -543,19 +545,58 @@ p { text-wrap: pretty; }
 
             <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
               <h3 class="text-xl font-bold tracking-tight text-ink">
+                Data Science Team
+                <span class="font-medium text-muted">· Ocado Group</span>
+              </h3>
+              <span class="shrink-0 font-mono text-[11px] uppercase tracking-[.12em] text-accent tnum">Jun 2026 — Present</span>
+            </div>
+            <p class="mt-1 font-mono text-[11px] tracking-wide text-muted/70">Hatfield, UK · current placement rotation</p>
+
+            <!-- Grouped by workstream, because the three are genuinely separate pieces of work. -->
+            <p class="mt-5 font-mono text-[10px] uppercase tracking-[.14em] text-muted/70">Machine learning sales forecast</p>
+            <ul class="mt-2.5 space-y-2.5 text-[.95rem] leading-relaxed text-muted">
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Build Looker Studio dashboards tracking forecast accuracy (WMAPE) over seasonal, non-seasonal and aggregated periods, with the data controls analysts need to segment it themselves.</li>
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Document the methodology and code structure of the ML forecast boilerplate — data ingress, feature engineering, model training, simulations sandbox, data egress.</li>
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Refactor pipeline code and standardise forecast output formats for model productionisation.</li>
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Map the CI/CD pipeline cloud architecture as a data flow diagram of Google Cloud Platform services and their usage sequence.</li>
+            </ul>
+
+            <p class="mt-5 font-mono text-[10px] uppercase tracking-[.14em] text-muted/70">Routing optimiser simulations</p>
+            <ul class="mt-2.5 space-y-2.5 text-[.95rem] leading-relaxed text-muted">
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Simulate the routing optimiser's planning solutions under adjusted algorithm parameters — <span class="font-mono text-[.85em] text-ink">Drive Time</span> and <span class="font-mono text-[.85em] text-ink">Late Back</span> costs — analyse the outputs and recommend configurations for trials.</li>
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Document and streamline the end-to-end methodology and code pipeline for running and analysing those simulations.</li>
+            </ul>
+
+            <p class="mt-5 font-mono text-[10px] uppercase tracking-[.14em] text-muted/70">Routing accuracy</p>
+            <ul class="mt-2.5 space-y-2.5 text-[.95rem] leading-relaxed text-muted">
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Build geo-visualisations of drive-duration bias across the UK network from GPS data, aggregated at hex and postcode-sector granularity to expose where planning is systematically off.</li>
+            </ul>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">BigQuery</span>
+              <span class="tag">Google Cloud Platform</span><span class="tag">Looker Studio</span><span class="tag">CI/CD</span>
+            </div>
+          </li>
+          <!-- CARD END -->
+
+          <!-- CARD START — job -->
+          <li data-reveal class="relative pb-12 pl-8 sm:pl-10">
+            <span class="absolute -left-[6.5px] top-1.5 h-3 w-3 rounded-full border-2 border-ground bg-line"></span>
+
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <h3 class="text-xl font-bold tracking-tight text-ink">
                 Data Analyst
                 <span class="font-medium text-muted">· Ocado Group</span>
               </h3>
-              <span class="shrink-0 font-mono text-[11px] uppercase tracking-[.12em] text-accent tnum">Dec 2025 — Present</span>
+              <span class="shrink-0 font-mono text-[11px] uppercase tracking-[.12em] text-muted tnum">Dec 2025 — May 2026</span>
             </div>
             <p class="mt-1 font-mono text-[11px] tracking-wide text-muted/70">Hatfield, UK</p>
 
             <ul class="mt-5 space-y-2.5 text-[.95rem] leading-relaxed text-muted">
-              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Analyse operational and business data to support workflow optimisation and performance improvement.</li>
-              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Build and maintain reports and dashboards tracking efficiency, delays and key operational metrics.</li>
-              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Work with large datasets to identify patterns, trends and improvement opportunities across a large CFC.</li>
-              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Collaborate with cross-functional teams to translate insights into actionable recommendations.</li>
-              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Support data-driven decision-making using Python, SQL and analytical tooling.</li>
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Analysed operational and business data to support workflow optimisation and performance improvement.</li>
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Built and maintained reports and dashboards tracking efficiency, delays and key operational metrics.</li>
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Worked with large datasets to identify patterns, trends and improvement opportunities across a large CFC.</li>
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Collaborated with cross-functional teams to translate insights into actionable recommendations.</li>
             </ul>
 
             <div class="mt-5 flex flex-wrap gap-2">
@@ -623,7 +664,7 @@ p { text-wrap: pretty; }
             <dt class="pt-1 font-mono text-[11px] uppercase tracking-[.14em] text-accent">Visualisation &amp; BI</dt>
             <dd class="flex flex-wrap gap-2">
               <span class="tag">Power BI</span><span class="tag">Looker Studio</span><span class="tag">Tableau</span>
-              <span class="tag">Dashboard development</span><span class="tag">Interactive reporting</span>
+              <span class="tag">Dashboard development</span><span class="tag">Geospatial visualisation</span><span class="tag">Interactive reporting</span>
             </dd>
           </div>
 
@@ -637,7 +678,8 @@ p { text-wrap: pretty; }
           <div data-reveal class="grid gap-3 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
             <dt class="pt-1 font-mono text-[11px] uppercase tracking-[.14em] text-accent">Tools &amp; platforms</dt>
             <dd class="flex flex-wrap gap-2">
-              <span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Excel (VBA, Macros)</span><span class="tag">Microsoft Office</span>
+              <span class="tag">Google Cloud Platform</span><span class="tag">CI/CD pipelines</span><span class="tag">GitHub</span>
+              <span class="tag">VS Code</span><span class="tag">Jupyter</span><span class="tag">Excel (VBA, Macros)</span>
             </dd>
           </div>
 
@@ -652,8 +694,9 @@ p { text-wrap: pretty; }
           <div data-reveal class="grid gap-3 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
             <dt class="pt-1 font-mono text-[11px] uppercase tracking-[.14em] text-accent">Machine learning</dt>
             <dd class="flex flex-wrap gap-2">
-              <span class="tag">Random Forest</span><span class="tag">Classification</span><span class="tag">Feature engineering</span>
-              <span class="tag">Model evaluation</span><span class="tag">Sentiment analysis</span><span class="tag">Topic modelling (LDA)</span>
+              <span class="tag">Demand forecasting</span><span class="tag">Forecast accuracy (WMAPE)</span><span class="tag">Simulation analysis</span>
+              <span class="tag">Model productionisation</span><span class="tag">Random Forest</span><span class="tag">Classification</span>
+              <span class="tag">Feature engineering</span><span class="tag">Model evaluation</span><span class="tag">Sentiment analysis</span><span class="tag">Topic modelling (LDA)</span>
             </dd>
           </div>
 
@@ -713,10 +756,11 @@ p { text-wrap: pretty; }
                   consumption features.
                 </p>
                 <p class="mt-3 text-[.95rem] leading-relaxed text-muted">
-                  A Random Forest over that feature set separates churners cleanly, and the importance
-                  ranking points at three concrete levers — <span class="text-ink">tenure</span>,
-                  <span class="text-ink">price difference</span> and
-                  <span class="text-ink">consumption pattern</span> — rather than stopping at a score.
+                  A Random Forest over that feature set is precise when it does flag a churner, but
+                  recovers few of them — on a test set where only 10% of customers churn, it predicts
+                  churn 17 times out of 2,922. The importance ranking points at three concrete levers —
+                  <span class="text-ink">tenure</span>, <span class="text-ink">price difference</span>
+                  and <span class="text-ink">consumption pattern</span>.
                 </p>
 
                 <div class="mt-6 flex flex-wrap gap-2">
@@ -728,25 +772,28 @@ p { text-wrap: pretty; }
               <!-- Model metrics. Stat tiles, not a chart: these are four headline
                    numbers, nothing is being compared over time or category. -->
               <div class="shrink-0 lg:w-[19rem]">
-                <p class="font-mono text-[10px] uppercase tracking-[.16em] text-muted">Held-out test set · 80/20 split</p>
+                <p class="font-mono text-[10px] uppercase tracking-[.16em] text-muted">Churn class · held-out test set</p>
                 <dl class="mt-3 grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-ground/50">
                   <div class="border-b border-r border-line px-4 py-3.5">
-                    <dd class="tnum text-2xl font-bold tracking-tight text-ink">85%</dd>
+                    <dd class="tnum text-2xl font-bold tracking-tight text-ink">90%</dd>
                     <dt class="mt-0.5 font-mono text-[10px] uppercase tracking-[.12em] text-muted">Accuracy</dt>
                   </div>
                   <div class="border-b border-line px-4 py-3.5">
-                    <dd class="tnum text-2xl font-bold tracking-tight text-ink">0.88</dd>
-                    <dt class="mt-0.5 font-mono text-[10px] uppercase tracking-[.12em] text-muted">AUC-ROC</dt>
-                  </div>
-                  <div class="border-r border-line px-4 py-3.5">
-                    <dd class="tnum text-2xl font-bold tracking-tight text-ink">78%</dd>
+                    <dd class="tnum text-2xl font-bold tracking-tight text-ink">76%</dd>
                     <dt class="mt-0.5 font-mono text-[10px] uppercase tracking-[.12em] text-muted">Precision</dt>
                   </div>
-                  <div class="px-4 py-3.5">
-                    <dd class="tnum text-2xl font-bold tracking-tight text-ink">82%</dd>
+                  <div class="border-r border-line px-4 py-3.5">
+                    <dd class="tnum text-2xl font-bold tracking-tight text-ink">4%</dd>
                     <dt class="mt-0.5 font-mono text-[10px] uppercase tracking-[.12em] text-muted">Recall</dt>
                   </div>
+                  <div class="px-4 py-3.5">
+                    <dd class="tnum text-2xl font-bold tracking-tight text-ink">0.08</dd>
+                    <dt class="mt-0.5 font-mono text-[10px] uppercase tracking-[.12em] text-muted">F1-score</dt>
+                  </div>
                 </dl>
+                <p class="mt-2.5 font-mono text-[10px] leading-relaxed tracking-wide text-muted/70">
+                  2,922 rows · 305 churners (10.4%) · 80/20 split
+                </p>
 
                 <!-- EDIT:LINKS -->
                 <a href="https://github.com/Khush430/DataAnalysisProjects" target="_blank" rel="noopener noreferrer"
@@ -905,64 +952,77 @@ p { text-wrap: pretty; }
         <div class="mt-5 grid gap-4 sm:grid-cols-2">
 
         <!-- CARD START — certification.
-             EDIT:CERTS — to make one clickable, wrap the inner <div> content:
-               change  <div data-reveal class="card flex ...">
-               to      <a href="YOUR-CERT-URL" target="_blank" rel="noopener noreferrer" data-reveal class="card flex ...">
-               and close with </a> instead of </div>.
-             For the Forage PDFs, drop them in assets/ and link e.g. assets/forage-jpmorgan.pdf -->
-          <div data-reveal class="card flex items-start gap-4 p-5">
+             EDIT:CERTS — each card is an <a> pointing at the live certificate.
+             To add one, copy a whole <a>...</a> block and swap the href, the
+             <h4> title and the issuer line. -->
+          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Sj7temL583QAYpHXD/bWqaecPDbYAwSDqJy_Sj7temL583QAYpHXD_M5hw6yiEaTpDd6pLY_1736353243908_completion_certificate.pdf" target="_blank" rel="noopener noreferrer"
+             aria-label="Quantitative Research Virtual Experience — J.P. Morgan Chase and Co., Forage (opens in a new tab)"
+             data-reveal class="card group flex items-start gap-4 p-5">
             <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line bg-ground text-accent">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/></svg>
             </span>
-            <div>
-              <h4 class="font-semibold leading-snug text-ink">Quantitative Research Virtual Experience</h4>
+            <div class="min-w-0 flex-1">
+              <h4 class="font-semibold leading-snug text-ink transition group-hover:text-accent">Quantitative Research Virtual Experience</h4>
               <p class="mt-1 font-mono text-[11px] tracking-wide text-muted">J.P. Morgan Chase &amp; Co. · Forage</p>
             </div>
-          </div>
+            <svg class="mt-1 shrink-0 text-muted/40 transition group-hover:text-accent" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
           <!-- CARD END -->
 
-          <div data-reveal class="card flex items-start gap-4 p-5">
+          <a href="https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_M5hw6yiEaTpDd6pLY_1769337220815_completion_certificate.pdf" target="_blank" rel="noopener noreferrer"
+             aria-label="Data Analytics Virtual Experience — Deloitte, Forage (opens in a new tab)"
+             data-reveal class="card group flex items-start gap-4 p-5">
             <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line bg-ground text-accent">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/></svg>
             </span>
-            <div>
-              <h4 class="font-semibold leading-snug text-ink">Data Analytics Virtual Experience</h4>
+            <div class="min-w-0 flex-1">
+              <h4 class="font-semibold leading-snug text-ink transition group-hover:text-accent">Data Analytics Virtual Experience</h4>
               <p class="mt-1 font-mono text-[11px] tracking-wide text-muted">Deloitte · Forage</p>
             </div>
-          </div>
+            <svg class="mt-1 shrink-0 text-muted/40 transition group-hover:text-accent" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
           <!-- CARD END -->
 
-          <div data-reveal class="card flex items-start gap-4 p-5">
+          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/tMjbs76F526fF5v3G/NjynCWzGSaWXQCxSX_tMjbs76F526fF5v3G_M5hw6yiEaTpDd6pLY_1735226303642_completion_certificate.pdf" target="_blank" rel="noopener noreferrer"
+             aria-label="Data Science Virtual Experience — British Airways, Forage (opens in a new tab)"
+             data-reveal class="card group flex items-start gap-4 p-5">
             <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line bg-ground text-accent">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/></svg>
             </span>
-            <div>
-              <h4 class="font-semibold leading-snug text-ink">Data Science Virtual Experience</h4>
+            <div class="min-w-0 flex-1">
+              <h4 class="font-semibold leading-snug text-ink transition group-hover:text-accent">Data Science Virtual Experience</h4>
               <p class="mt-1 font-mono text-[11px] tracking-wide text-muted">British Airways · Forage</p>
             </div>
-          </div>
+            <svg class="mt-1 shrink-0 text-muted/40 transition group-hover:text-accent" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
           <!-- CARD END -->
 
-          <div data-reveal class="card flex items-start gap-4 p-5">
+          <a href="https://www.theforage.com/completion-certificates/BCG%20/Tcz8gTtprzAS4xSoK_BCG_M5hw6yiEaTpDd6pLY_1727989835914_completion_certificate.pdf" target="_blank" rel="noopener noreferrer"
+             aria-label="Data Science Virtual Experience — BCG Group, Forage (opens in a new tab)"
+             data-reveal class="card group flex items-start gap-4 p-5">
             <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line bg-ground text-accent">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/></svg>
             </span>
-            <div>
-              <h4 class="font-semibold leading-snug text-ink">Data Science Virtual Experience</h4>
+            <div class="min-w-0 flex-1">
+              <h4 class="font-semibold leading-snug text-ink transition group-hover:text-accent">Data Science Virtual Experience</h4>
               <p class="mt-1 font-mono text-[11px] tracking-wide text-muted">BCG Group · Forage</p>
             </div>
-          </div>
+            <svg class="mt-1 shrink-0 text-muted/40 transition group-hover:text-accent" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
           <!-- CARD END -->
 
-          <div data-reveal class="card flex items-start gap-4 p-5">
+          <a href="https://www.credly.com/badges/76549dae-16f2-4c05-a636-da128af3250f" target="_blank" rel="noopener noreferrer"
+             aria-label="Artificial Intelligence Fundamentals — IBM, Credly (opens in a new tab)"
+             data-reveal class="card group flex items-start gap-4 p-5">
             <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line bg-ground text-accent">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/></svg>
             </span>
-            <div>
-              <h4 class="font-semibold leading-snug text-ink">Artificial Intelligence Fundamentals</h4>
+            <div class="min-w-0 flex-1">
+              <h4 class="font-semibold leading-snug text-ink transition group-hover:text-accent">Artificial Intelligence Fundamentals</h4>
               <p class="mt-1 font-mono text-[11px] tracking-wide text-muted">IBM · Credly</p>
             </div>
-          </div>
+            <svg class="mt-1 shrink-0 text-muted/40 transition group-hover:text-accent" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
 
         </div>
       </div>
@@ -984,8 +1044,8 @@ p { text-wrap: pretty; }
       </h2>
 
       <p class="mx-auto mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-muted">
-        Open to conversations about analytics roles, placement opportunities and interesting datasets.
-        The fastest route is email — I read everything.
+        Open to conversations about graduate data science roles, and about interesting datasets
+        generally. The fastest route is email — I read everything.
       </p>
 
       <!-- primary actions -->
