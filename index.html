@@ -22,9 +22,9 @@
   │              Change one line and the whole site re-themes.               │
   │                                                                          │
   │  3. CONTENT — every section is wrapped in a banner comment like          │
-  │                 <!-- ===== SECTION: EXPERIENCE ===== -->                 │
+  │                 ===== SECTION: EXPERIENCE =====                          │
   │              Repeatable blocks (jobs, projects, certs) are marked        │
-  │                 <!-- CARD START --> ... <!-- CARD END -->                │
+  │                 CARD START  ...  CARD END                                │
   │              Copy a whole block to add another one. Delete to remove.    │
   │                                                                          │
   │  4. CV FILE — search for  "EDIT:CV" . Drop your PDF at                   │
@@ -37,7 +37,7 @@
 -->
 
 <title>Khush Joshi</title>
-<meta name="description" content="Khush Joshi — Data Analyst in the Data Science team at Ocado Group. Machine learning sales forecasting, routing optimisation and geospatial analysis. Python, SQL, BigQuery, Google Cloud. London, UK.">
+<meta name="description" content="Khush Joshi — Data Analyst in the Data Science team at Ocado Group. Machine learning sales forecasting, routing optimisation and geospatial analysis. Creator of Ram, a retail forecasting and analytics platform. Python, SQL, BigQuery, Google Cloud. London, UK.">
 <meta name="author" content="Khush Joshi">
 <meta name="theme-color" content="#0A0C0F">
 
@@ -292,8 +292,9 @@ p { text-wrap: pretty; }
     </a>
 
     <!-- EDIT:NAV — desktop links. The mobile menu is generated from these. -->
-    <ul id="navLinks" class="hidden items-center gap-8 md:flex">
+    <ul id="navLinks" class="hidden items-center gap-7 lg:flex xl:gap-8">
       <li><a class="nav-link" href="#about">About</a></li>
+      <li><a class="nav-link" href="#ram">Flagship</a></li>
       <li><a class="nav-link" href="#experience">Experience</a></li>
       <li><a class="nav-link" href="#skills">Skills</a></li>
       <li><a class="nav-link" href="#projects">Projects</a></li>
@@ -308,7 +309,7 @@ p { text-wrap: pretty; }
 
       <!-- Mobile menu button -->
       <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"
-              class="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink transition hover:border-accent/40 md:hidden">
+              class="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink transition hover:border-accent/40 lg:hidden">
         <svg id="menuIconOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         <svg id="menuIconClose" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -316,7 +317,7 @@ p { text-wrap: pretty; }
   </nav>
 
   <!-- Mobile drawer (links injected by script) -->
-  <div id="mobileMenu" class="hidden border-t border-line bg-ground/95 backdrop-blur-xl md:hidden">
+  <div id="mobileMenu" class="hidden border-t border-line bg-ground/95 backdrop-blur-xl lg:hidden">
     <ul id="mobileLinks" class="mx-auto flex max-w-rail flex-col gap-1 px-5 py-4"></ul>
   </div>
 </header>
@@ -375,7 +376,16 @@ p { text-wrap: pretty; }
         </a>
       </div>
 
-      <div class="rise mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[.14em] text-muted/70" style="animation-delay:.46s">
+      <!-- Pointer to the flagship project section (#ram). -->
+      <div class="rise mt-6" style="animation-delay:.42s">
+        <a href="#ram" class="group inline-flex max-w-full items-center gap-3 rounded-xl border border-line bg-panel/60 py-2.5 pl-3 pr-4 transition hover:border-accent/40">
+          <span class="shrink-0 rounded border border-accent/30 bg-accent/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[.14em] text-accent">New</span>
+          <span class="min-w-0 text-sm leading-snug text-muted"><span class="font-semibold text-ink">Ram — Retail Intelligence</span> · a forecasting platform over 125M rows</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[.14em] text-muted/70" style="animation-delay:.46s">
         <span>Python</span><span class="text-line">/</span>
         <span>SQL</span><span class="text-line">/</span>
         <span>BigQuery</span><span class="text-line">/</span>
@@ -387,7 +397,7 @@ p { text-wrap: pretty; }
     <!-- ---- right: query console -----------------------------------------
          Decorative, but it's the most honest picture of the work: a query
          against operational events, and the small table it returns.        -->
-    <div class="rise lg:pl-4" style="animation-delay:.5s">
+    <div class="rise min-w-0 lg:pl-4" style="animation-delay:.5s">
       <div class="card overflow-hidden rounded-2xl shadow-2xl shadow-black/40">
 
         <!-- window chrome -->
@@ -405,10 +415,12 @@ p { text-wrap: pretty; }
         <div class="overflow-x-auto px-4 py-4">
           <pre class="font-mono text-[12.5px] leading-[1.85] text-ink/90"><code><span class="text-muted/60">-- forecast accuracy (WMAPE) by category, last 13 weeks</span>
 <span class="text-accent">SELECT</span>   category,
-         <span class="text-accent2">ROUND</span>(<span class="text-accent2">SUM</span>(<span class="text-accent2">ABS</span>(actual - forecast)) / <span class="text-accent2">SUM</span>(actual) * 100, 1) <span class="text-accent">AS</span> wmape,
-         <span class="text-accent2">COUNT</span>(<span class="text-accent">DISTINCT</span> week_start)                          <span class="text-accent">AS</span> weeks
+         <span class="text-accent2">ROUND</span>(<span class="text-accent2">SUM</span>(<span class="text-accent2">ABS</span>(actual - forecast))
+               / <span class="text-accent2">SUM</span>(actual) * 100, 1)   <span class="text-accent">AS</span> wmape,
+         <span class="text-accent2">COUNT</span>(<span class="text-accent">DISTINCT</span> week_start)      <span class="text-accent">AS</span> weeks
 <span class="text-accent">FROM</span>     forecast.sales_vs_actual
-<span class="text-accent">WHERE</span>    week_start &gt;= <span class="text-accent2">DATE_SUB</span>(<span class="text-accent2">CURRENT_DATE</span>(), <span class="text-accent">INTERVAL</span> 13 <span class="text-accent">WEEK</span>)
+<span class="text-accent">WHERE</span>    week_start &gt;= <span class="text-accent2">DATE_SUB</span>(
+           <span class="text-accent2">CURRENT_DATE</span>(), <span class="text-accent">INTERVAL</span> 13 <span class="text-accent">WEEK</span>)
 <span class="text-accent">GROUP BY</span> category
 <span class="text-accent">ORDER BY</span> wmape <span class="text-accent">DESC</span><span class="caret text-accent">▌</span></code></pre>
         </div>
@@ -453,8 +465,8 @@ p { text-wrap: pretty; }
     </div>
     <!-- CARD END -->
     <div data-reveal class="border-b border-l border-line px-4 py-7 lg:border-b-0 lg:px-8">
-      <div class="tnum text-3xl font-bold tracking-tight text-ink">90<span class="text-accent">%</span></div>
-      <div class="mt-1.5 font-mono text-[11px] uppercase tracking-[.14em] text-muted">Churn model accuracy</div>
+      <div class="tnum text-3xl font-bold tracking-tight text-ink">125<span class="text-accent">M</span></div>
+      <div class="mt-1.5 font-mono text-[11px] uppercase tracking-[.14em] text-muted">Sales rows behind Ram</div>
     </div>
     <div data-reveal class="px-0 py-7 lg:px-8">
       <div class="tnum text-3xl font-bold tracking-tight text-ink">5</div>
@@ -521,6 +533,363 @@ p { text-wrap: pretty; }
 </section>
 
 
+<!-- ===== SECTION: FLAGSHIP — RAM =========================================
+     EDIT:RAM — the flagship case study, and the one section that uses the
+     full width of the page.
+     Every figure comes from the project's own test results (docs/dissertation
+     in the repo). If the model is retrained, four places need new numbers:
+     the 16-day forecast panel, the KPI band, and the two bar cards. Bar
+     widths are value ÷ 20 (so 14.65% → 73.25%); forecast bar heights are
+     units ÷ 10,000 (so 761,999 → 76.2%).
+     ====================================================================== -->
+<section id="ram" class="relative overflow-hidden border-t border-line">
+  <div class="bot-grid" aria-hidden="true"></div>
+  <div class="glow left-[-10rem] top-[4rem] h-[24rem] w-[30rem] bg-accent/[0.06]" aria-hidden="true"></div>
+  <div class="glow right-[-8rem] top-[30rem] h-[20rem] w-[24rem] bg-accent2/[0.04]" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-rail px-5 py-24 sm:px-8 sm:py-28">
+
+    <!-- ---- 1. the pitch + the product ---- -->
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.02fr] lg:items-center lg:gap-16">
+
+      <div data-reveal>
+        <div class="flex flex-wrap items-center gap-3">
+          <p class="eyebrow">§ Flagship project</p>
+          <span class="rounded border border-accent/30 bg-accent/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[.14em] text-accent">Dissertation · 2026</span>
+        </div>
+
+        <h2 class="display mt-5 text-[clamp(2.5rem,5.4vw,3.75rem)]">
+          Ram<span class="text-accent">.</span><br>
+          <span class="gradient-text">Retail Intelligence</span>
+        </h2>
+
+        <p class="prose-w mt-6 text-[1.125rem] leading-relaxed text-ink/90">
+          A demand-forecasting and analytics platform over 125 million rows of grocery sales,
+          built as a product a team could sign in to and not as a notebook.
+        </p>
+        <p class="prose-w mt-4 text-[1.0625rem] leading-relaxed text-muted">
+          It forecasts sixteen days ahead for every store and product family, shows how far each
+          number can be trusted, and puts what it gets wrong in writing.
+        </p>
+
+        <dl class="mt-8 grid max-w-md grid-cols-[6.5rem_1fr] gap-x-6 gap-y-2.5 text-sm">
+          <dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[.14em] text-muted/70">Data</dt>
+          <dd class="text-muted">Corporación Favorita, a public grocery dataset · 2013–2017</dd>
+          <dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[.14em] text-muted/70">Scope</dt>
+          <dd class="text-muted">End to end: pipeline, model, API and interface</dd>
+        </dl>
+
+        <!-- EDIT:LINKS -->
+        <div class="mt-9 flex flex-wrap items-center gap-3">
+          <a href="https://github.com/Khush430/Ram-Retail-Analytics-Mate-" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ground transition hover:bg-accent/90">
+            View the code
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a href="https://github.com/Khush430/Ram-Retail-Analytics-Mate-/blob/main/docs/dissertation/00-INDEX.md" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 rounded-xl border border-line bg-panel/60 px-5 py-3 text-sm font-medium text-ink transition hover:border-accent/40 hover:text-accent">
+            Read the technical notebook
+          </a>
+        </div>
+      </div>
+
+      <!-- The model's real 16-day forecast, drawn as the product shows it. -->
+      <div data-reveal>
+        <div class="card overflow-hidden rounded-2xl shadow-2xl shadow-black/40">
+          <div class="flex items-center gap-3 border-b border-line bg-ground/60 px-4 py-3">
+            <div class="flex gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
+            </div>
+            <span class="font-mono text-[11px] text-muted">Ram · Forecast Intelligence</span>
+            <span class="ml-auto font-mono text-[10px] uppercase tracking-wider text-accent/80">LightGBM</span>
+          </div>
+
+          <div class="px-5 pb-5 pt-5 sm:px-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[.16em] text-muted">Next 16 days · all 54 stores</p>
+                <p class="tnum mt-2 text-4xl font-bold tracking-tight text-ink">12.1M <span class="text-base font-medium text-muted">net units</span></p>
+              </div>
+              <div class="flex shrink-0 flex-col gap-1.5 pt-0.5 font-mono text-[10px] text-muted">
+                <span class="flex items-center gap-2"><i class="h-2 w-2 rounded-sm bg-accent/35"></i>Weekday</span>
+                <span class="flex items-center gap-2"><i class="h-2 w-2 rounded-sm bg-accent"></i>Weekend</span>
+              </div>
+            </div>
+
+            <div class="mt-7 flex h-40 items-end gap-[3px] border-b border-line sm:gap-1" role="img"
+                 aria-label="Daily forecast for 16 to 31 August 2017, between 627,738 and 919,105 net units a day, peaking on both Sundays.">
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:76.2%"></div>
+                <div class="pointer-events-none absolute bottom-full left-0 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Wed 16 Aug · <span class="tnum text-ink">761,999</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:65.2%"></div>
+                <div class="pointer-events-none absolute bottom-full left-0 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Thu 17 Aug · <span class="tnum text-ink">651,855</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:78.1%"></div>
+                <div class="pointer-events-none absolute bottom-full left-0 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Fri 18 Aug · <span class="tnum text-ink">780,655</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent" style="height:84.2%"></div>
+                <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Sat 19 Aug · <span class="tnum text-ink">841,561</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent" style="height:91.9%"></div>
+                <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Sun 20 Aug · <span class="tnum text-ink">919,105</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:75.9%"></div>
+                <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Mon 21 Aug · <span class="tnum text-ink">759,414</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:72.0%"></div>
+                <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Tue 22 Aug · <span class="tnum text-ink">720,410</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:73.4%"></div>
+                <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Wed 23 Aug · <span class="tnum text-ink">733,923</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:62.8%"></div>
+                <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Thu 24 Aug · <span class="tnum text-ink">627,738</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:75.2%"></div>
+                <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Fri 25 Aug · <span class="tnum text-ink">751,632</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent" style="height:81.7%"></div>
+                <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Sat 26 Aug · <span class="tnum text-ink">817,356</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent" style="height:89.9%"></div>
+                <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Sun 27 Aug · <span class="tnum text-ink">899,072</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:74.0%"></div>
+                <div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Mon 28 Aug · <span class="tnum text-ink">739,747</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:71.7%"></div>
+                <div class="pointer-events-none absolute bottom-full right-0 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Tue 29 Aug · <span class="tnum text-ink">717,372</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:75.2%"></div>
+                <div class="pointer-events-none absolute bottom-full right-0 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Wed 30 Aug · <span class="tnum text-ink">752,090</span></div>
+              </div>
+              <div class="group relative flex h-full flex-1 items-end">
+                <div class="w-full rounded-t-[4px] transition-colors bg-accent/35 group-hover:bg-accent/60" style="height:67.2%"></div>
+                <div class="pointer-events-none absolute bottom-full right-0 z-10 mb-1.5 hidden whitespace-nowrap rounded-md border border-line bg-ground px-2 py-1 font-mono text-[10px] text-muted shadow-lg shadow-black/40 group-hover:block">Thu 31 Aug · <span class="tnum text-ink">672,061</span></div>
+              </div>
+            </div>
+            <div class="mt-2 flex justify-between font-mono text-[10px] text-muted/70 tnum">
+              <span>16 Aug 2017</span><span>31 Aug 2017</span>
+            </div>
+          </div>
+
+          <dl class="grid grid-cols-2 border-t border-line bg-ground/40">
+            <div class="border-r border-line px-5 py-3.5 sm:px-6">
+              <dt class="font-mono text-[10px] uppercase tracking-[.12em] text-muted">Peak day</dt>
+              <dd class="tnum mt-1 text-sm font-semibold text-ink">Sun 20 Aug · 919,105</dd>
+            </div>
+            <div class="px-5 py-3.5 sm:px-6">
+              <dt class="font-mono text-[10px] uppercase tracking-[.12em] text-muted">Forecast made from</dt>
+              <dd class="tnum mt-1 text-sm font-semibold text-ink">Data to 15 Aug 2017</dd>
+            </div>
+          </dl>
+        </div>
+        <p class="mt-3 font-mono text-[10px] leading-relaxed tracking-wide text-muted/70">
+          The model&rsquo;s actual output, not a mock-up. The dataset ends on 15 Aug 2017, so these days cannot be scored.
+        </p>
+      </div>
+    </div>
+
+    <!-- ---- 2. headline numbers ---- -->
+    <dl data-reveal class="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
+      <div class="bg-panel px-5 py-6 sm:px-7">
+        <dd class="tnum text-[2rem] font-bold leading-none tracking-tight text-ink sm:text-[2.5rem]">125.5<span class="text-accent">M</span></dd>
+        <dt class="mt-3 font-mono text-[11px] uppercase tracking-[.14em] text-muted">Rows of sales</dt>
+        <p class="mt-2 text-[.8125rem] leading-relaxed text-muted/80">54 stores and 33 product families over four and a half years.</p>
+      </div>
+      <div class="bg-panel px-5 py-6 sm:px-7">
+        <dd class="tnum text-[2rem] font-bold leading-none tracking-tight text-ink sm:text-[2.5rem]">14.65<span class="text-accent">%</span></dd>
+        <dt class="mt-3 font-mono text-[11px] uppercase tracking-[.14em] text-muted">Forecast error (WAPE)</dt>
+        <p class="mt-2 text-[.8125rem] leading-relaxed text-muted/80">On a held-out test year. The best simple method scores 16.88%.</p>
+      </div>
+      <div class="bg-panel px-5 py-6 sm:px-7">
+        <dd class="tnum text-[2rem] font-bold leading-none tracking-tight text-ink sm:text-[2.5rem]">79.3<span class="text-accent">%</span></dd>
+        <dt class="mt-3 font-mono text-[11px] uppercase tracking-[.14em] text-muted">Inside the 80% range</dt>
+        <p class="mt-2 text-[.8125rem] leading-relaxed text-muted/80">How often real demand fell inside the forecast range, measured on the test year.</p>
+      </div>
+      <div class="bg-panel px-5 py-6 sm:px-7">
+        <dd class="tnum text-[2rem] font-bold leading-none tracking-tight text-ink sm:text-[2.5rem]">229</dd>
+        <dt class="mt-3 font-mono text-[11px] uppercase tracking-[.14em] text-muted">Automated tests</dt>
+        <p class="mt-2 text-[.8125rem] leading-relaxed text-muted/80">188 on the backend and 41 on the interface, all passing.</p>
+      </div>
+    </dl>
+
+    <!-- ---- 3. the evidence ---- -->
+    <div class="mt-6 grid gap-6 lg:grid-cols-2">
+
+      <article data-reveal class="card flex flex-col p-6 sm:p-8">
+        <p class="font-mono text-[10px] uppercase tracking-[.16em] text-muted">Benchmark · lower is better</p>
+        <h3 class="mt-3 text-xl font-bold tracking-tight text-ink">Measured against the methods it has to beat.</h3>
+        <div class="mt-7 space-y-5">
+              <div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-sm font-semibold text-ink">LightGBM</span>
+                  <span class="tnum font-mono text-sm text-ink">14.65%</span>
+                </div>
+                <div class="mt-2 h-2 rounded-full bg-line/70"><div class="h-2 rounded-full bg-accent" style="width:73.25%"></div></div>
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-sm text-muted">4-week average</span>
+                  <span class="tnum font-mono text-sm text-muted">16.88%</span>
+                </div>
+                <div class="mt-2 h-2 rounded-full bg-line/70"><div class="h-2 rounded-full bg-muted/40" style="width:84.40%"></div></div>
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-sm text-muted">Seasonal naive</span>
+                  <span class="tnum font-mono text-sm text-muted">19.64%</span>
+                </div>
+                <div class="mt-2 h-2 rounded-full bg-line/70"><div class="h-2 rounded-full bg-muted/40" style="width:98.20%"></div></div>
+              </div>
+        </div>
+        <p class="mt-6 text-[.8125rem] leading-relaxed text-muted/80">
+          Forecast error (WAPE) on the same 480,922 store, family and day combinations, none of
+          which the model saw in training.
+        </p>
+
+        <!-- (16.88 − 14.65) ÷ 16.88 = 13.2%   ·   (19.64 − 14.65) ÷ 19.64 = 25.4% -->
+        <div class="mt-auto pt-7">
+        <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+          <div class="bg-ground/80 px-4 py-3.5">
+            <dd class="tnum text-2xl font-bold tracking-tight text-ink">13<span class="text-accent">%</span></dd>
+            <dt class="mt-0.5 font-mono text-[10px] uppercase tracking-[.12em] text-muted">Less error than the 4-week average</dt>
+          </div>
+          <div class="bg-ground/80 px-4 py-3.5">
+            <dd class="tnum text-2xl font-bold tracking-tight text-ink">25<span class="text-accent">%</span></dd>
+            <dt class="mt-0.5 font-mono text-[10px] uppercase tracking-[.12em] text-muted">Less error than seasonal naive</dt>
+          </div>
+        </dl>
+        </div>
+      </article>
+
+      <article data-reveal class="card p-6 sm:p-8">
+        <p class="font-mono text-[10px] uppercase tracking-[.16em] text-muted">LightGBM · error by planning level</p>
+        <h3 class="mt-3 text-xl font-bold tracking-tight text-ink">More accurate at the level people plan at.</h3>
+        <div class="mt-7 space-y-4">
+              <div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-sm text-muted">Store × family × day</span>
+                  <span class="tnum font-mono text-sm text-muted">14.65%</span>
+                </div>
+                <div class="mt-2 h-2 rounded-full bg-line/70"><div class="h-2 rounded-full bg-muted/40" style="width:73.25%"></div></div>
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-sm text-muted">Store × day</span>
+                  <span class="tnum font-mono text-sm text-muted">10.90%</span>
+                </div>
+                <div class="mt-2 h-2 rounded-full bg-line/70"><div class="h-2 rounded-full bg-muted/40" style="width:54.50%"></div></div>
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-sm text-muted">Family × day</span>
+                  <span class="tnum font-mono text-sm text-muted">8.25%</span>
+                </div>
+                <div class="mt-2 h-2 rounded-full bg-line/70"><div class="h-2 rounded-full bg-muted/40" style="width:41.25%"></div></div>
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-sm text-muted">All stores × day</span>
+                  <span class="tnum font-mono text-sm text-muted">6.77%</span>
+                </div>
+                <div class="mt-2 h-2 rounded-full bg-line/70"><div class="h-2 rounded-full bg-muted/40" style="width:33.85%"></div></div>
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-sm font-semibold text-ink">All stores × week</span>
+                  <span class="tnum font-mono text-sm text-ink">4.96%</span>
+                </div>
+                <div class="mt-2 h-2 rounded-full bg-line/70"><div class="h-2 rounded-full bg-accent" style="width:24.80%"></div></div>
+              </div>
+        </div>
+        <p class="mt-6 text-[.8125rem] leading-relaxed text-muted/80">
+          Errors in opposite directions cancel as forecasts are added up. The bias does not: the
+          model under-predicts by about 4.1% at every level, and the write-up says so.
+        </p>
+      </article>
+    </div>
+
+    <!-- ---- 4. what is in it ---- -->
+    <div class="mt-20">
+      <div data-reveal class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <h3 class="h2">What a team can do with it.</h3>
+        <p class="font-mono text-[11px] uppercase tracking-[.14em] text-muted">Nine pages · three roles</p>
+      </div>
+
+      <div data-reveal class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <div class="bg-ground p-6 sm:p-7">
+            <span class="font-mono text-[10px] text-accent">01</span>
+            <h4 class="mt-3 text-[1.0625rem] font-bold tracking-tight text-ink">Forecasts you can open up</h4>
+            <p class="mt-2 text-[.9rem] leading-relaxed text-muted">Click any of the sixteen forecast days to see the stores and product families behind the total, each with its own test-year accuracy and a reliability tag.</p>
+          </div>
+          <div class="bg-ground p-6 sm:p-7">
+            <span class="font-mono text-[10px] text-accent">02</span>
+            <h4 class="mt-3 text-[1.0625rem] font-bold tracking-tight text-ink">What moved, and where</h4>
+            <p class="mt-2 text-[.9rem] leading-relaxed text-muted">When a store&rsquo;s demand shifts, Ram shows which product families pulled it up or down against the typical level for that weekday. A pointer, not a diagnosis.</p>
+          </div>
+          <div class="bg-ground p-6 sm:p-7">
+            <span class="font-mono text-[10px] text-accent">03</span>
+            <h4 class="mt-3 text-[1.0625rem] font-bold tracking-tight text-ink">What-if scenarios</h4>
+            <p class="mt-2 text-[.9rem] leading-relaxed text-muted">Model a promotion, a disruption or a local event against the forecast. Labelled on screen as illustrative, never passed off as a prediction.</p>
+          </div>
+          <div class="bg-ground p-6 sm:p-7">
+            <span class="font-mono text-[10px] text-accent">04</span>
+            <h4 class="mt-3 text-[1.0625rem] font-bold tracking-tight text-ink">Questions in plain English</h4>
+            <p class="mt-2 text-[.9rem] leading-relaxed text-muted">Ask Ram turns a question into SQL over the warehouse and shows the query it ran, so an answer can be checked instead of trusted.</p>
+          </div>
+          <div class="bg-ground p-6 sm:p-7">
+            <span class="font-mono text-[10px] text-accent">05</span>
+            <h4 class="mt-3 text-[1.0625rem] font-bold tracking-tight text-ink">Run like a product</h4>
+            <p class="mt-2 text-[.9rem] leading-relaxed text-muted">Three roles checked by the server on every request, an activity log, saved and team-shared views, a PDF brief for directors and a weekly digest.</p>
+          </div>
+          <div class="bg-ground p-6 sm:p-7">
+            <span class="font-mono text-[10px] text-accent">06</span>
+            <h4 class="mt-3 text-[1.0625rem] font-bold tracking-tight text-ink">Limits, in writing</h4>
+            <p class="mt-2 text-[.9rem] leading-relaxed text-muted">A threat model and a &ldquo;what was not done&rdquo; list ship with the code: plain HTTP on one machine today, no multi-factor sign-in, and Ask Ram passes 15 of its 31 benchmark questions.</p>
+          </div>
+      </div>
+    </div>
+
+    <!-- ---- 5. how it is built ---- -->
+    <div data-reveal class="mt-10 flex flex-col gap-4 border-t border-line pt-6 lg:flex-row lg:items-center lg:gap-8">
+      <p class="shrink-0 font-mono text-[10px] uppercase tracking-[.16em] text-muted">How it is built</p>
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2 font-mono text-[11px]">
+            <span class="rounded-md border border-line bg-ground/60 px-2.5 py-1.5 text-ink/90">Favorita CSVs</span>
+            <span class="text-muted/50" aria-hidden="true">→</span>
+            <span class="rounded-md border border-line bg-ground/60 px-2.5 py-1.5 text-ink/90">Bronze · Silver · Gold (Parquet)</span>
+            <span class="text-muted/50" aria-hidden="true">→</span>
+            <span class="rounded-md border border-line bg-ground/60 px-2.5 py-1.5 text-ink/90">DuckDB</span>
+            <span class="text-muted/50" aria-hidden="true">→</span>
+            <span class="rounded-md border border-line bg-ground/60 px-2.5 py-1.5 text-ink/90">LightGBM</span>
+            <span class="text-muted/50" aria-hidden="true">→</span>
+            <span class="rounded-md border border-line bg-ground/60 px-2.5 py-1.5 text-ink/90">FastAPI</span>
+            <span class="text-muted/50" aria-hidden="true">→</span>
+            <span class="rounded-md border border-line bg-ground/60 px-2.5 py-1.5 text-ink/90">React + Recharts</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
 <!-- ===== SECTION: EXPERIENCE =============================================
      A genuine reverse-chronological timeline, so the vertical rail and the
      date column carry real information.
@@ -563,7 +932,7 @@ p { text-wrap: pretty; }
 
             <p class="mt-5 font-mono text-[10px] uppercase tracking-[.14em] text-muted/70">Routing optimiser simulations</p>
             <ul class="mt-2.5 space-y-2.5 text-[.95rem] leading-relaxed text-muted">
-              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Simulate the routing optimiser's planning solutions under adjusted algorithm parameters — <span class="font-mono text-[.85em] text-ink">Drive Time</span> and <span class="font-mono text-[.85em] text-ink">Late Back</span> costs — analyse the outputs and recommend configurations for trials.</li>
+              <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span><span>Simulate the routing optimiser's planning solutions under adjusted algorithm parameters — <span class="font-mono text-[.85em] text-ink">Drive Time</span> and <span class="font-mono text-[.85em] text-ink">Late Back</span> costs — analyse the outputs and recommend configurations for trials.</span></li>
               <li class="flex gap-3"><span class="mt-[.55em] h-px w-3 shrink-0 bg-accent/50"></span>Document and streamline the end-to-end methodology and code pipeline for running and analysing those simulations.</li>
             </ul>
 
@@ -655,7 +1024,7 @@ p { text-wrap: pretty; }
           <div data-reveal class="grid gap-3 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
             <dt class="pt-1 font-mono text-[11px] uppercase tracking-[.14em] text-accent">Languages</dt>
             <dd class="flex flex-wrap gap-2">
-              <span class="tag">Python</span><span class="tag">SQL</span>
+              <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">TypeScript</span>
             </dd>
           </div>
           <!-- CARD END -->
@@ -671,7 +1040,7 @@ p { text-wrap: pretty; }
           <div data-reveal class="grid gap-3 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
             <dt class="pt-1 font-mono text-[11px] uppercase tracking-[.14em] text-accent">Databases</dt>
             <dd class="flex flex-wrap gap-2">
-              <span class="tag">MySQL</span><span class="tag">Oracle Database</span><span class="tag">BigQuery</span><span class="tag">Data warehousing</span>
+              <span class="tag">MySQL</span><span class="tag">Oracle Database</span><span class="tag">BigQuery</span><span class="tag">DuckDB</span><span class="tag">Data warehousing</span>
             </dd>
           </div>
 
@@ -679,14 +1048,14 @@ p { text-wrap: pretty; }
             <dt class="pt-1 font-mono text-[11px] uppercase tracking-[.14em] text-accent">Tools &amp; platforms</dt>
             <dd class="flex flex-wrap gap-2">
               <span class="tag">Google Cloud Platform</span><span class="tag">CI/CD pipelines</span><span class="tag">GitHub</span>
-              <span class="tag">VS Code</span><span class="tag">Jupyter</span><span class="tag">Excel (VBA, Macros)</span>
+              <span class="tag">React</span><span class="tag">VS Code</span><span class="tag">Jupyter</span><span class="tag">Excel (VBA, Macros)</span>
             </dd>
           </div>
 
           <div data-reveal class="grid gap-3 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
             <dt class="pt-1 font-mono text-[11px] uppercase tracking-[.14em] text-accent">Python stack</dt>
             <dd class="flex flex-wrap gap-2">
-              <span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span>
+              <span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span><span class="tag">LightGBM</span><span class="tag">FastAPI</span>
               <span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">BeautifulSoup</span><span class="tag">NLTK</span>
             </dd>
           </div>
@@ -731,7 +1100,7 @@ p { text-wrap: pretty; }
       <div>
         <h2 data-reveal class="h2">Selected work.</h2>
         <p data-reveal class="prose-w mt-4 text-[1.0625rem] leading-relaxed text-muted">
-          Three projects taken end to end — raw data in, a decision out. Every number below is one
+          Three more projects taken end to end — raw data in, a decision out. Every number below is one
           I measured in the notebook it came from, and all the code is public.
         </p>
 
@@ -743,7 +1112,6 @@ p { text-wrap: pretty; }
               <div class="lg:max-w-xl">
                 <div class="flex items-center gap-3">
                   <span class="font-mono text-[10px] uppercase tracking-[.16em] text-muted">Python · Machine learning</span>
-                  <span class="rounded border border-accent/30 bg-accent/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[.14em] text-accent">Featured</span>
                 </div>
 
                 <h3 class="mt-4 text-2xl font-bold tracking-tight text-ink">Customer Churn Prediction — PowerCo</h3>
